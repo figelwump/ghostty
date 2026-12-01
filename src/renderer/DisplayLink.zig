@@ -234,7 +234,7 @@ fn sync(self: *DisplayLink) void {
         // Record the display even if binding fails so that we don't
         // retry on every sync. The next display change tries again.
         self.display = requested.display;
-        log.info("updating display link display id={}", .{requested.display});
+        log.debug("updating display link display id={}", .{requested.display});
 
         // If the link is running, CoreVideo stops and restarts it
         // internally. That is safe here for the same reason our own

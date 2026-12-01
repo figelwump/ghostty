@@ -635,7 +635,7 @@ const Subprocess = struct {
 
         // If we have a resources dir then set our env var
         if (cfg.resources_dir) |dir| {
-            log.info("found Ghostty resources dir: {s}", .{dir});
+            log.debug("found Ghostty resources dir: {s}", .{dir});
             try env.put("GHOSTTY_RESOURCES_DIR", dir);
         }
 
@@ -809,7 +809,7 @@ const Subprocess = struct {
                 break :shell default_shell_command;
             };
 
-            log.info(
+            log.debug(
                 "shell integration automatically injected shell={}",
                 .{integration.shell},
             );
@@ -1078,7 +1078,7 @@ const Subprocess = struct {
         errdefer killCommand(&cmd) catch |err| {
             log.warn("error killing command during cleanup err={}", .{err});
         };
-        log.info("started subcommand path={s} pid={?}", .{ self.args[0], cmd.pid });
+        log.debug("started subcommand path={s} pid={?}", .{ self.args[0], cmd.pid });
 
         self.process = .{ .fork_exec = cmd };
         return switch (builtin.target.os.tag) {
