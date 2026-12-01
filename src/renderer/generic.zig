@@ -1294,7 +1294,7 @@ pub fn Renderer(comptime GraphicsAPI: type) type {
                 };
 
                 self.display_link = result;
-                log.info("created display link", .{});
+                log.debug("created display link", .{});
                 break :display_link result;
             };
 
